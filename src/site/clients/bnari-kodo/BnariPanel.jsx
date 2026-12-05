@@ -202,7 +202,7 @@ function BnariShowcase() {
                     children: u.jsx(BrowserFrame, {
                       src: asset("vendor/bnari/ui_kits/app/index.html?demo=1"),
                       shot: asset("shots/bnari-app.png"),
-                      url: "app.bnari-kodo.com",
+                      url: "app.bnarikodo.com",
                       designW: 1280,
                       designH: 820,
                       accent: !0,
@@ -215,7 +215,7 @@ function BnariShowcase() {
                     children: u.jsx(BrowserFrame, {
                       src: asset("vendor/bnari/ui_kits/marketing/index.html"),
                       shot: asset("shots/bnari-site.png"),
-                      url: "bnari-kodo.com",
+                      url: "bnarikodo.com",
                       designW: 1280,
                       designH: 900,
                       accent: !0,
