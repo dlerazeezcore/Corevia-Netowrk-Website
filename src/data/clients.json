@@ -1,0 +1,126 @@
+{
+  "_generated": "from corevia-core clients/registry.json by tools/build.py; do not edit by hand",
+  "updated": "2026-12-05",
+  "clients": [
+    {
+      "id": "laveen",
+      "name": "Laveen",
+      "sector": "Travel & aviation",
+      "show": true,
+      "anchor": "laveen",
+      "nav": true,
+      "trustedBy": true,
+      "tag": "Client · Travel & aviation",
+      "runsOn": [
+        "Web",
+        "Mobile",
+        "AI assistants"
+      ],
+      "weSetUp": [
+        "Reservation system",
+        "MCP",
+        "Accounting",
+        "HR & operations"
+      ],
+      "sites": [
+        {
+          "label": "wings.laveen-air.com",
+          "url": "https://wings.laveen-air.com"
+        }
+      ],
+      "products": []
+    },
+    {
+      "id": "peak-travel",
+      "name": "Peak Travel",
+      "sector": "Travel",
+      "show": true,
+      "anchor": "peak-travel",
+      "nav": false,
+      "trustedBy": true,
+      "tag": "Client · Travel brand",
+      "runsOn": [
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "weSetUp": [
+        "Identity",
+        "Website",
+        "Tulip Booking app",
+        "Tulip B2B"
+      ],
+      "sites": [
+        {
+          "label": "peaktravel.net",
+          "url": "https://peaktravel.net"
+        },
+        {
+          "label": "tulipbookings.com",
+          "url": "https://tulipbookings.com"
+        }
+      ],
+      "products": [
+        {
+          "name": "Tulip Booking",
+          "anchor": "tulip",
+          "trustedBy": true
+        }
+      ]
+    },
+    {
+      "id": "bnari-kodo",
+      "name": "Bnari Kodo",
+      "sector": "Real estate",
+      "show": true,
+      "anchor": "bnari-kodo",
+      "nav": false,
+      "trustedBy": true,
+      "tag": "Client · Real estate SaaS",
+      "runsOn": [
+        "Web",
+        "Mobile"
+      ],
+      "weSetUp": [
+        "Internal system",
+        "Company website",
+        "Kurdish + English"
+      ],
+      "sites": [
+        {
+          "label": "bnarikodo.com",
+          "url": "https://bnarikodo.com"
+        }
+      ],
+      "products": []
+    },
+    {
+      "id": "hasnan",
+      "name": "Hasnan",
+      "sector": "",
+      "show": false,
+      "anchor": "hasnan",
+      "nav": false,
+      "trustedBy": true,
+      "tag": "",
+      "runsOn": [],
+      "weSetUp": [],
+      "sites": [],
+      "products": []
+    },
+    {
+      "id": "first-project-de",
+      "name": "First Project DE",
+      "sector": "",
+      "show": false,
+      "anchor": "first-project-de",
+      "nav": false,
+      "trustedBy": false,
+      "tag": "",
+      "runsOn": [],
+      "weSetUp": [],
+      "sites": [],
+      "products": []
+    }
+  ]
+}

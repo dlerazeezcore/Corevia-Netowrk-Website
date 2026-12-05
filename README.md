@@ -1,75 +1,57 @@
 # Corevia Network Website
 
-Marketing site for **Corevia Network** — business systems, operations, and
-technology solutions for modern companies.
+Marketing site for **Corevia Network**. The live page is the claude.ai artifact **COR-WEB-01 Website**
+(https://claude.ai/artifact/QL1PKGw3MzxnpoeAewqimD); this repo is its source, and the artifact is published from
+`dist/` after `npm run build`.
 
-The UI is an implementation of **`ui_kits/corevia-website/corevia-v3.html`**
-from the [Corevia Network Design System](https://claude.ai/design/p/2b4a8d7c-ba5d-4f37-b4ff-ce34e1ebb5d4)
-project on Claude Design.
+## How the site is organized
 
-## Stack
+```
+src/
+  main.jsx                  entry
+  data/
+    clients.json            GENERATED from the Corevia core (clients/registry.json); never edit by hand
+    clients.js              helpers: shown clients, case numbers, Trusted by, nav, footer client sites, facts
+  design/                   Button, Badge, Eyebrow, IconTile, icons, site.css (tokens + all styles)
+  site/
+    Site.jsx                page order
+    layout.js, motion.jsx, visuals.jsx, content.js
+    sections/               Header, Hero, TrustedBy, WhyCorevia, WorkIntro, Capabilities, Approach, Contact, Footer
+    case/
+      CaseStudy.jsx         THE layout every client case uses (taken from the Laveen case)
+      CaseHead.jsx, parts.jsx
+    clients/
+      index.jsx             client id -> case component; renders them in registry order
+      laveen/               the reference case: index.jsx (copy) + LaveenCase.jsx (screens, stack, cards)
+      peak-travel/          Peak Travel, with Tulip Booking as its product (TulipTour.jsx, PeakBrand.jsx)
+      bnari-kodo/           Bnari Kodo (BnariPanel.jsx)
+public/                     logos, screenshots (shots/, work/<client>/), embedded client UI kits (vendor/, ui_kits/)
+```
 
-- [React 19](https://react.dev/) + [Vite 6](https://vite.dev/) + TypeScript
-- Plain CSS with design tokens (custom properties) — **no Tailwind**. The design
-  is built entirely from inline styles + CSS variables, so a utility framework
-  would only risk fighting it.
+Every client case is the same four parts: **intro** (number, name, tag, headline, lead, and the facts block
+Client / Sector / Runs on / We set up) → **panel** (the client's own showcase) → **cards** (optional) →
+**results** (optional). The number, name, tag, facts, order, the "Trusted by" strip, the nav entry and the
+footer's client sites all come from `src/data/clients.json`.
 
-## Getting started
+## Adding or changing a client
+
+1. Change the registry in the Corevia core (`clients/registry.json`) and run
+   `python tools/build.py --site <path to this repo>`; it writes `src/data/clients.json`.
+2. For a new client shown on the site: add `src/site/clients/<id>/index.jsx` that renders `<CaseStudy>`
+   (copy `laveen/index.jsx`), put its screenshots in `public/work/<id>/`, and add it to `src/site/clients/index.jsx`.
+3. `npm run build` checks that every shown client has its case (`scripts/check-clients.mjs`), then builds.
+
+## Commands
 
 ```bash
-npm install      # install dependencies
-npm run dev      # dev server at http://localhost:3000
-npm run build    # production build to dist/
-npm run preview  # preview the production build
-npm run lint     # type-check with tsc
+npm install
+npm run dev      # http://localhost:3000
+npm run check    # client data check
+npm run build    # check + production build to dist/
 ```
 
-## Project structure
+## History
 
-```
-.
-├── public/
-│   ├── assets/                     # brand logos (corevia, tulip mark)
-│   ├── ui_kits/                    # vendored live-demo embeds
-│   │   ├── corevia-website/        #   tulip-embed*.html (iframe entries)
-│   │   └── tulip-app/              #   the Tulip Booking app screens
-│   └── vendor/bnari/               # vendored Bnari Kodo app + marketing site
-├── src/
-│   ├── App.tsx                     # renders the V3 site
-│   ├── main.tsx                    # app entry
-│   ├── index.css                   # imports the design system + page styles
-│   └── design/
-│       ├── tokens/                 # colors, typography, spacing, effects, base, fonts
-│       ├── styles.css              # design-system entry (imports tokens)
-│       ├── corevia-v3.css          # V3 page styles
-│       ├── components/             # Button, Eyebrow, Badge, IconTile, Field, Card
-│       ├── icons.jsx               # inline SVG icon set
-│       ├── cv2.jsx                 # NetworkCanvas, CountUp, BrowserFrame, hooks
-│       └── CoreviaSiteV3.jsx       # the page itself
-├── index.html                      # HTML shell + SEO meta
-└── vite.config.ts
-```
-
-The `@` alias resolves to `src/` (e.g. `import Foo from '@/design/Foo'`).
-
-### About the live embeds
-
-The three Tulip cards and the Bnari Kodo panel are **real, interactive
-products** rendered in iframes, exactly as the design intends. Those embedded
-apps are self-contained static bundles that compile their own JSX in the browser
-via Babel standalone, loaded from unpkg — so **they require network access at
-runtime**. They are vendored under `public/` with their original folder layout
-so their relative paths keep resolving.
-
-Everything the main site references is resolved through
-`import.meta.env.BASE_URL`, so the embeds keep working if `base` changes.
-
-## Deployment
-
-Pushing to `main` triggers `.github/workflows/deploy-pages.yml`, which builds
-the site and publishes `dist/` to GitHub Pages (with a `404.html` SPA fallback).
-
-> **Note:** `base` in `vite.config.ts` is `'/'`, which is correct for a custom
-> domain. If you deploy to a project Pages URL
-> (`https://<user>.github.io/Corevia-Netowrk-Website/`), set `base` to
-> `'/Corevia-Netowrk-Website/'` so assets and embeds resolve.
+The source of the current design (V4, with the Laveen case) only existed as a built page in the artifact. On
+2026-12-05 it was recovered from that page into the modules above; a screenshot of the rebuild matched the live
+page except the animated network in the hero. The V3 sources it replaces are in the git history.

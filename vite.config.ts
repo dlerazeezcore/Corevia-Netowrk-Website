@@ -7,7 +7,7 @@ export default defineConfig({
   // Served at the site root. If deploying to a project GitHub Pages URL
   // without a custom domain, change this to '/Corevia-Netowrk-Website/'.
   // Asset/iframe paths use import.meta.env.BASE_URL, so they follow this.
-  base: '/',
+  base: './',
   plugins: [react()],
   resolve: {
     alias: {
