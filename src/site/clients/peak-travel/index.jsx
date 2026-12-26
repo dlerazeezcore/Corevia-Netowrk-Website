@@ -100,7 +100,7 @@ export function PeakTravel({ client }) {
         mark={asset("assets/tulip-mark.svg")}
         label="Tulip Booking · a Peak Travel product · designed & built by Corevia"
         title="A whole trip in one app, live on both stores."
-        desc="Flights, hotels, eSIM and transfers under one account and one wallet. We designed the product and built it for Peak Travel, from the first sketch to the App Store. The screens below are from the live product."
+        desc="eSIM is live today in 190+ countries; flights, hotels and transfers are coming soon to the same account and wallet. We designed the product and built it for Peak Travel, from the first sketch to the App Store."
         actions={
           <div
             style={{

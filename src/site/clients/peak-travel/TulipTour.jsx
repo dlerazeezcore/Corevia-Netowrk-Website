@@ -140,7 +140,7 @@ function TulipTourGrid() {
         tint: "blue",
         eyebrow: "Home & Search",
         title: "Every essential service, on one screen.",
-        desc: "Flights, hotels, eSIM and transfers — the whole trip starts from a single search. One account, one wallet, one place to plan it all.",
+        desc: "One account, one wallet, one place to plan it all. eSIM is live now, with flights, hotels and transfers coming soon.",
         cta: "Explore the app",
         src: asset("ui_kits/corevia-website/tulip-embed.html"),
         shot: "shots/tulip-home.png",

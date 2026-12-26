@@ -1,6 +1,6 @@
 {
   "_generated": "from corevia-core clients/registry.json by tools/build.py; do not edit by hand",
-  "updated": "2026-12-05",
+  "updated": "2026-12-26",
   "clients": [
     {
       "id": "laveen",
@@ -47,8 +47,7 @@
       "weSetUp": [
         "Identity",
         "Website",
-        "Tulip Booking app",
-        "Tulip B2B"
+        "Tulip Booking app"
       ],
       "sites": [
         {
