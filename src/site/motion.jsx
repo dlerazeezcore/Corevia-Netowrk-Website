@@ -90,7 +90,7 @@ function CountUp({
           S.current = !0;
           const Ae = performance.now(),
             Ne = (be) => {
-              const Ee = Math.min(1, (be - Ae) / r),
+              const Ee = Math.min(1, Math.max(0, (be - Ae) / r)),
                 Qe = 1 - Math.pow(1 - Ee, 3);
               (b(v * Qe), Ee < 1 ? requestAnimationFrame(Ne) : b(v));
             };
