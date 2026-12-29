@@ -11,8 +11,8 @@ src/
   main.jsx                  entry
   data/
     clients.json            GENERATED from the Corevia core (clients/registry.json); never edit by hand
-    clients.js              helpers: shown clients, case numbers, Trusted by, nav, footer client sites, facts
-  design/                   Button, Badge, Eyebrow, IconTile, icons, site.css (tokens + all styles)
+    clients.js              helpers: shown clients, case numbers, footer client sites, facts
+  design/                   Button, Badge, icons, site.css (tokens, case studies), home.css (frame and home page)
   site/
     Site.jsx                page order
     layout.js, motion.jsx, visuals.jsx, content.js
@@ -21,7 +21,7 @@ src/
       CaseStudy.jsx         THE layout every client case uses (taken from the Laveen case)
       CaseHead.jsx, parts.jsx
     clients/
-      index.jsx             client id -> case component; renders them in registry order
+      index.jsx             client id -> case component, and the case page around it
       laveen/               the reference case: index.jsx (copy) + LaveenCase.jsx (screens, stack, cards)
       peak-travel/          Peak Travel, with Tulip Booking as its product (TulipTour.jsx, PeakBrand.jsx)
       bnari-kodo/           Bnari Kodo (BnariPanel.jsx)
@@ -30,7 +30,7 @@ public/                     logos, screenshots (shots/, work/<client>/), embedde
 
 Every client case is the same four parts: **intro** (number, name, tag, headline, lead, and the facts block
 Client / Sector / Runs on / We set up) → **panel** (the client's own showcase) → **cards** (optional) →
-**results** (optional). The number, name, tag, facts, order, the "Trusted by" strip, the nav entry and the
+**results** (optional). The number, name, tag, facts, order and the
 footer's client sites all come from `src/data/clients.json`.
 
 ## Adding or changing a client

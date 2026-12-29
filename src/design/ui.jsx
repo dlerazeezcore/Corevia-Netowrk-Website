@@ -124,43 +124,6 @@ function Button({
         children: Ue,
       });
 }
-function Eyebrow({ children: v, centered: z = !1, style: M = {}, ...r }) {
-  const N = () =>
-    u.jsx("span", {
-      style: {
-        display: "block",
-        width: "2rem",
-        height: "0.25rem",
-        background: "var(--accent)",
-        flexShrink: 0,
-      },
-    });
-  return u.jsxs("div", {
-    style: {
-      display: "flex",
-      alignItems: "center",
-      justifyContent: z ? "center" : "flex-start",
-      gap: "1rem",
-      ...M,
-    },
-    ...r,
-    children: [
-      u.jsx(N, {}),
-      u.jsx("span", {
-        style: {
-          color: "var(--accent)",
-          fontFamily: "var(--font-body)",
-          fontWeight: "var(--fw-semibold)",
-          fontSize: "var(--text-sm)",
-          letterSpacing: "var(--tracking-wider)",
-          textTransform: "uppercase",
-        },
-        children: v,
-      }),
-      z && u.jsx(N, {}),
-    ],
-  });
-}
 function Badge({
   children: v,
   variant: z = "lime",
@@ -220,64 +183,4 @@ function Badge({
     children: v,
   });
 }
-function IconTile({
-  label: v,
-  id: z,
-  as: M = "input",
-  type: r = "text",
-  rows: N = 4,
-  required: _ = !1,
-  placeholder: O,
-  style: w = {},
-  ...b
-}) {
-  const [S, G] = React.useState(!1),
-    H = {
-      width: "100%",
-      background: "var(--surface-input)",
-      border: `1px solid ${S ? "var(--accent)" : "var(--border-strong)"}`,
-      borderRadius: "var(--radius-md)",
-      padding: "0.875rem 1rem",
-      color: "var(--text-primary)",
-      fontFamily: "var(--font-body)",
-      fontSize: "var(--text-base)",
-      outline: "none",
-      boxShadow: S ? "var(--ring)" : "none",
-      transition: "all var(--dur-base) var(--ease-out)",
-      resize: M === "textarea" ? "vertical" : void 0,
-    },
-    Z = M;
-  return u.jsxs("div", {
-    style: {
-      display: "flex",
-      flexDirection: "column",
-      gap: "var(--space-2)",
-      ...w,
-    },
-    children: [
-      v &&
-        u.jsx("label", {
-          htmlFor: z,
-          style: {
-            fontSize: "var(--text-sm)",
-            fontWeight: "var(--fw-medium)",
-            color: "var(--text-muted)",
-          },
-          children: v,
-        }),
-      u.jsx(Z, {
-        id: z,
-        type: M === "input" ? r : void 0,
-        rows: M === "textarea" ? N : void 0,
-        required: _,
-        placeholder: O,
-        onFocus: () => G(!0),
-        onBlur: () => G(!1),
-        style: H,
-        ...b,
-      }),
-    ],
-  });
-}
-
-export { Button, Eyebrow, Badge, IconTile };
+export { Button, Badge };
