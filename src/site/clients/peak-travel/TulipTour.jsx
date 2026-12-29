@@ -143,7 +143,7 @@ function TulipTourGrid() {
         desc: "One account, one wallet, one place to plan it all. eSIM is live now, with flights, hotels and transfers coming soon.",
         cta: "Explore the app",
         src: asset("ui_kits/corevia-website/tulip-embed.html"),
-        shot: "shots/tulip-home.png",
+        shot: "shots/tulip-home.webp",
       }),
       u.jsx(TourCard, {
         tint: "green",
@@ -152,7 +152,7 @@ function TulipTourGrid() {
         desc: "Land connected. Plans by region and duration, activated in a tap.",
         cta: "Browse eSIM plans",
         src: asset("ui_kits/corevia-website/tulip-embed-esim.html"),
-        shot: "shots/tulip-esim.png",
+        shot: "shots/tulip-esim.webp",
       }),
       u.jsx(TourCard, {
         tint: "amber",
@@ -161,7 +161,7 @@ function TulipTourGrid() {
         desc: "Trips, confirmations and history — organized and always at hand.",
         cta: "See how trips work",
         src: asset("ui_kits/corevia-website/tulip-embed-bookings.html"),
-        shot: "shots/tulip-bookings.png",
+        shot: "shots/tulip-bookings.webp",
       }),
     ],
   });

@@ -16,7 +16,7 @@ src/
   site/
     Site.jsx                page order
     layout.js, motion.jsx, visuals.jsx, content.js
-    sections/               Header, Hero, TrustedBy, WhyCorevia, WorkIntro, Capabilities, Approach, Contact, Footer
+    sections/               Header, Hero, Sale, Work (the client panels), Company (capabilities, approach), Contact, Footer
     case/
       CaseStudy.jsx         THE layout every client case uses (taken from the Laveen case)
       CaseHead.jsx, parts.jsx
@@ -39,6 +39,7 @@ footer's client sites all come from `src/data/clients.json`.
    `python tools/build.py --site <path to this repo>`; it writes `src/data/clients.json`.
 2. For a new client shown on the site: add `src/site/clients/<id>/index.jsx` that renders `<CaseStudy>`
    (copy `laveen/index.jsx`), put its screenshots in `public/work/<id>/`, and add it to `src/site/clients/index.jsx`.
+   Give it a home panel in `src/site/sections/Work.jsx`. Its case opens as its own page at `#<anchor>`.
 3. `npm run build` checks that every shown client has its case (`scripts/check-clients.mjs`), then builds.
 
 ## Commands

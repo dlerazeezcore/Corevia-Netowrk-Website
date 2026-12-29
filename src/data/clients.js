@@ -3,7 +3,7 @@
 // clients.json is generated from the Corevia core (clients/registry.json, tools/build.py) and is never
 // edited by hand: to add a client, change its order, its tag, its "Runs on" / "We set up" lines, or hide it,
 // change the registry and rebuild. Everything on the site that lists clients reads from here:
-// the case studies and their numbers, the "Trusted by" strip, the nav and the footer's client sites.
+// the home panels, the case studies and their numbers, and the footer's client sites.
 import data from "./clients.json";
 
 export const CLIENTS = data.clients;
@@ -21,22 +21,9 @@ export const clientById = (id) => {
   return c;
 };
 
-/** The names in the "Trusted by" strip: each client, followed by its products that are listed too. */
-export const trustedByNames = () =>
-  CLIENTS.filter((c) => c.trustedBy).flatMap((c) => [
-    c.name,
-    ...c.products.filter((p) => p.trustedBy).map((p) => p.name),
-  ]);
-
 /** Footer "Client sites": [label, url] pairs, in registry order. */
 export const clientSites = () =>
   shownClients().flatMap((c) => c.sites.map((s) => [s.label, s.url]));
-
-/** Nav entries for clients flagged nav: true. */
-export const navClients = () =>
-  shownClients()
-    .filter((c) => c.nav)
-    .map((c) => ({ name: c.name, href: `#${c.anchor}` }));
 
 /** The facts block beside every case study (the Laveen layout). */
 export const metaRows = (c) => [

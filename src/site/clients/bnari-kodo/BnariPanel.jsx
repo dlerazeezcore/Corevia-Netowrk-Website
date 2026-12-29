@@ -64,7 +64,7 @@ function BnariPhone() {
           borderRadius: 34,
         },
         children: u.jsx("img", {
-          src: asset("shots/bnari-mobile.png"),
+          src: asset("shots/bnari-mobile.webp"),
           alt: "Bnari Kodo — mobile app",
           style: {
             width: z,
@@ -201,7 +201,7 @@ function BnariShowcase() {
                     },
                     children: u.jsx(BrowserFrame, {
                       src: asset("vendor/bnari/ui_kits/app/index.html?demo=1"),
-                      shot: asset("shots/bnari-app.png"),
+                      shot: asset("shots/bnari-app.webp"),
                       url: "app.bnarikodo.com",
                       designW: 1280,
                       designH: 820,
@@ -214,7 +214,7 @@ function BnariShowcase() {
                     },
                     children: u.jsx(BrowserFrame, {
                       src: asset("vendor/bnari/ui_kits/marketing/index.html"),
-                      shot: asset("shots/bnari-site.png"),
+                      shot: asset("shots/bnari-site.webp"),
                       url: "bnarikodo.com",
                       designW: 1280,
                       designH: 900,

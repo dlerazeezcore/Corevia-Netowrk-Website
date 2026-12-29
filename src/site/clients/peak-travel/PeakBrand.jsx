@@ -2,50 +2,10 @@ import * as u from "react/jsx-runtime";
 import { container, headingFont } from "../../layout";
 
 function PeakBrandCard() {
-  const v = [
-    ["68k+", "journeys curated"],
-    ["120", "countries served"],
-    ["4.9★", "average rating"],
-  ];
   return u.jsxs("div", {
-    className: "cv3-peak-card cv-reveal",
+    className: "cv-reveal",
     "data-reveal": !0,
     children: [
-      u.jsxs("div", {
-        children: [
-          u.jsx("div", {
-            className: "cv3-peak-stats",
-            children: v.map(([z, M]) =>
-              u.jsxs(
-                "div",
-                {
-                  children: [
-                    u.jsx("div", {
-                      style: {
-                        ...headingFont,
-                        fontWeight: 700,
-                        fontSize: 26,
-                        color: "#fff",
-                        letterSpacing: "-0.02em",
-                      },
-                      children: z,
-                    }),
-                    u.jsx("div", {
-                      style: {
-                        fontSize: 13,
-                        color: "var(--text-faint)",
-                        marginTop: 3,
-                      },
-                      children: M,
-                    }),
-                  ],
-                },
-                M,
-              ),
-            ),
-          }),
-        ],
-      }),
       u.jsxs("div", {
         className: "cv3-peak-brand",
         children: [
